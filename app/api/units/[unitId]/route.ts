@@ -7,14 +7,16 @@ import { isAdmin } from "@/lib/admin";
 
 export const GET = async (
   req: Request,
-  { params }: { params: { unitId: number } },
+  { params }: { params: Promise<{ unitId: number }> }
 ) => {
-  if (!isAdmin()) {
+  if (!(await isAdmin())) {
     return new NextResponse("Unauthorized", { status: 403 });
   }
 
+  const { unitId } = await params;
+
   const data = await db.query.units.findFirst({
-    where: eq(units.id, params.unitId),
+    where: eq(units.id, unitId),
   });
 
   return NextResponse.json(data);
@@ -22,30 +24,41 @@ export const GET = async (
 
 export const PUT = async (
   req: Request,
-  { params }: { params: { unitId: number } },
+  { params }: { params: Promise<{ unitId: number }> }
 ) => {
-  if (!isAdmin()) {
+  if (!(await isAdmin())) {
     return new NextResponse("Unauthorized", { status: 403 });
   }
 
+  const { unitId } = await params;
   const body = await req.json();
-  const data = await db.update(units).set({
-    ...body,
-  }).where(eq(units.id, params.unitId)).returning();
+
+  const data = await db
+    .update(units)
+    .set({
+      ...body,
+    })
+    .where(eq(units.id, unitId))
+    .returning();
 
   return NextResponse.json(data[0]);
 };
 
 export const DELETE = async (
   req: Request,
-  { params }: { params: { unitId: number } },
+  { params }: { params: Promise<{ unitId: number }> }
 ) => {
-  if (!isAdmin()) {
+  if (!(await isAdmin())) {
     return new NextResponse("Unauthorized", { status: 403 });
   }
 
-  const data = await db.delete(units)
-    .where(eq(units.id, params.unitId)).returning();
+  const { unitId } = await params;
+
+  const data = await db
+    .delete(units)
+    .where(eq(units.id, unitId))
+    .returning();
 
   return NextResponse.json(data[0]);
 };
+
