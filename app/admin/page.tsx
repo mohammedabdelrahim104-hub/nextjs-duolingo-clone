@@ -1,18 +1,15 @@
-import dynamic from "next/dynamic";
 import { redirect } from "next/navigation";
-
 import { isAdmin } from "@/lib/admin";
+import { AppWrapper } from "./app-wrapper";
 
-const App = dynamic(() => import("./app"), { ssr: false });
+const AdminPage = async () => {
+  const admin = await isAdmin();
 
-const AdminPage = () => {
-  if (!isAdmin()) {
+  if (!admin) {
     redirect("/");
   }
 
-  return ( 
-    <App />
-  );
+  return <AppWrapper />;
 };
- 
+
 export default AdminPage;
