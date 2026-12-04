@@ -26,7 +26,7 @@ export const Header = () => {
         <ClerkLoaded>
           <SignedIn>
             <UserButton
-              afterSignOutUrl="/"
+             
             />
           </SignedIn>
           <SignedOut>
