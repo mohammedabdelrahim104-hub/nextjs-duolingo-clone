@@ -1,12 +1,11 @@
 import Image from "next/image";
 import { Loader } from "lucide-react";
-import { 
-  ClerkLoaded, 
+import {
+  ClerkLoaded,
   ClerkLoading,
-  SignedIn,
-  SignedOut,
   SignInButton,
   UserButton,
+  Show,
 } from "@clerk/nextjs";
 import { Button } from "@/components/ui/button";
 
@@ -24,12 +23,10 @@ export const Header = () => {
           <Loader className="h-5 w-5 text-muted-foreground animate-spin" />
         </ClerkLoading>
         <ClerkLoaded>
-          <SignedIn>
-            <UserButton
-             
-            />
-          </SignedIn>
-          <SignedOut>
+          <Show when="signed-in">
+            <UserButton />
+          </Show>
+          <Show when="signed-out">
             <SignInButton
               mode="modal"
               forceRedirectUrl="/learn"
@@ -39,9 +36,10 @@ export const Header = () => {
                 Login
               </Button>
             </SignInButton>
-          </SignedOut>
+          </Show>
         </ClerkLoaded>
       </div>
     </header>
   );
 };
+
