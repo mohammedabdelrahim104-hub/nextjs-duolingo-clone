@@ -1,12 +1,11 @@
 import Image from "next/image";
 import { Loader } from "lucide-react";
-import { 
-  ClerkLoaded, 
-  ClerkLoading, 
-  SignInButton, 
-  SignUpButton, 
-  SignedIn, 
-  SignedOut
+import {
+  ClerkLoaded,
+  ClerkLoading,
+  SignInButton,
+  SignUpButton,
+  Show,
 } from "@clerk/nextjs";
 import { Button } from "@/components/ui/button";
 import Link from "next/link";
@@ -26,7 +25,7 @@ export default function Home() {
             <Loader className="h-5 w-5 text-muted-foreground animate-spin" />
           </ClerkLoading>
           <ClerkLoaded>
-            <SignedOut>
+            <Show when="signed-out">
               <SignUpButton
                 mode="modal"
                 forceRedirectUrl="/learn"
@@ -45,17 +44,17 @@ export default function Home() {
                   I already have an account
                 </Button>
               </SignInButton>
-            </SignedOut>
-            <SignedIn>
+            </Show>
+            <Show when="signed-in">
               <Button size="lg" variant="secondary" className="w-full" asChild>
                 <Link href="/learn">
                   Continue Learning
                 </Link>
               </Button>
-            </SignedIn>
+            </Show>
           </ClerkLoaded>
         </div>
       </div>
     </div>
-  )
+  );
 }
